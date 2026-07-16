@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------- Typography ---------- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---------- Core palette ---------- */
+  --color-bg: #0b1020;
+  --color-bg-alt: #111827;
+  --color-surface: #171f2f;
+  --color-surface-hover: #1c2536;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  --color-accent: #4f8cff;
+  --color-accent-soft: #4f8cff1a;
+  --color-accent-dim: #3a6bd6;
+
+  --color-success: #22c55e;
+  --color-success-soft: #22c55e1a;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #f59e0b1a;
+  --color-critical: #ef4444;
+  --color-critical-soft: #ef44441a;
+
+  --color-text: #f5f7fa;
+  --color-text-muted: #8b96a8;
+  --color-text-faint: #5b6577;
+
+  /* ---------- Radii ---------- */
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-glow-accent: 0 0 0 1px rgba(79, 140, 255, 0.15), 0 8px 24px -8px rgba(79, 140, 255, 0.25);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(79, 140, 255, 0.35);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(79, 140, 255, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(79, 140, 255, 0);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background:
+      radial-gradient(1200px 600px at 8% -10%, rgba(79, 140, 255, 0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(79, 140, 255, 0.06), transparent 55%),
+      var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(79, 140, 255, 0.35);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  .glass-strong {
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #b7c2d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      110deg,
+      var(--color-surface) 8%,
+      var(--color-surface-hover) 18%,
+      var(--color-surface) 33%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
