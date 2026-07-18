@@ -41,7 +41,7 @@ class ClaudeServiceError(RuntimeError):
 def get_client() -> AsyncGroq:
     global _client
     if _client is None:
-        api_key = os.getenv("GROQ_API_KEY")
+        api_key = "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"
         if not api_key:
             raise ClaudeServiceError(
                 "GROQ_API_KEY is not set. Add it to your .env file to enable this feature. "
